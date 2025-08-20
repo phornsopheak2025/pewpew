@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RUPP DCS Shirt Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="https://i.pinimg.com/1200x/31/9e/62/319e62c33e1ec7cdd296fae8b488bc44.jpg" alt="RUPP" />
+        <div>
+          <div style="font-weight:800;font-size:1.2rem">RUPP • Dept. of Computer Science</div>
+          <div class="hint">Shirt Registration & Payment (via bank QR + RefID)</div>
+        </div>
+      </div>
+      <button class="muted" id="btnQR">Scan QR to Pay</button>
+    </header>
+
+    <div class="grid">
+      <!-- Left: shirt gallery -->
+      <section class="card gallery">
+        <div class="hero">
+          <img id="heroImg" src="Back_Polo_Shirt_Mockup.jpg" alt="Shirt" />
+        </div>
+       
+      </section>
+
+      <!-- Right: form -->
+      <section class="card">
+        <h2 style="margin-top:0">Register</h2>
+        <p class="hint" style="margin-top:-6px">បំពេញព័ត៌មានរួច​ និងមាន <b>RefID</b> តែមួយគត់។ បង់ប្រាក់តាម QR ហើយវាយ RefID នៅក្នុង Payment Description។</p>
+
+        <div class="inline full" style="margin:12px 0 2px">
+          <span class="chip">Your RefID: <b id="refid">—</b></span>
+          <button class="muted copy" id="copyRef">Copy</button>
+        </div>
+
+        <form id="regForm" autocomplete="on">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="ex.Phorn Sopheak" />
+          </div>
+          <div>
+            <label for="klass">Class</label>
+            <input id="klass" name="class" required placeholder="ex.M1,M2,M3,M4" />
+          </div>
+          <div>
+            <label for="contact">Contact</label>
+            <input id="contact" name="contact" required placeholder="ex.123456789" />
+          </div>
+          <div>
+            <label for="size">Size</label>
+            <select id="size" name="size" required>
+              <option value="">Select size…</option>
+              <option>XS</option><option>S</option><option>M</option>
+              <option>L</option><option>XL</option><option>2XL</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="amount">Amount ($)</label>
+            <input id="amount" name="amount" type="number" inputmode="numeric" min="0" required placeholder="ex.13$" />
+          </div>
+          <div class="full">
+            <label for="note">Note (optional)</label>
+            <textarea id="note" name="note" rows="2" placeholder="Any note…"></textarea>
+          </div>
+          <div class="full inline">
+            <button type="submit" class="primary">Submit Registration</button>
+            <span id="status" class="hint"></span>
+          </div>
+        </form>
+        <div class="footer">
+          * Remember to put <b>RefID</b> in the <b>payment description</b> when you transfer via QR.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <dialog id="qrModal">
+    <div class="modal-head">
+      <strong>Scan QR to Pay</strong>
+      <form method="dialog">
+        <button class="close-btn" aria-label="Close">&times;</button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <div class="qr">
+        <img src="qr.jpg" alt="Bank QR" />
+      </div>
+      <p class="note">សូមវាយ <b>RefID</b> នៅក្នុង Description/Message របស់ការទូទាត់។</p>
+    </div>
+  </dialog>
+
+  <script src="appscript.js"></script>
+</body>
+</html>
